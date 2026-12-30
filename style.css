@@ -1,8 +1,8 @@
 :root {
-  --paper: #f3eeee;
-  --ink: #43232a;
-  --wine: #722f3e;
-  --wine-soft: #c99ca6;
+  --paper: #e5e5dc;
+  --ink: #233427;
+  --green: #2f4f40;
+  --olive: #98946e;
   --display: Bellefair, Georgia, serif;
   --text: "Crimson Pro", Georgia, serif;
 }
@@ -21,7 +21,7 @@ body {
 p + p { margin-top: 1.15rem; }
 
 h1, h2, .name {
-  color: var(--wine);
+  color: var(--green);
   font-family: var(--display);
   font-weight: 400;
   line-height: 1.15;
@@ -31,13 +31,13 @@ h1 { font-size: clamp(2.6rem, 6vw, 3.6rem); margin-bottom: 1.75rem; }
 h2 { font-size: 1.9rem; margin: 2.5rem 0 1rem; }
 
 a {
-  color: var(--wine);
-  text-decoration: underline wavy var(--wine-soft) 1px;
+  color: var(--green);
+  text-decoration: underline wavy var(--olive) 1px;
   text-underline-offset: 0.28em;
 }
-a:hover { text-decoration-color: var(--wine); }
-a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
-::selection { background: var(--wine); color: var(--paper); }
+a:hover { text-decoration-color: var(--green); }
+a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+::selection { background: var(--green); color: var(--paper); }
 
 /* Top of every page */
 header {
@@ -50,14 +50,14 @@ header {
 }
 header a { text-decoration: none; }
 header nav a { color: var(--ink); }
-header a:hover { text-decoration: underline wavy var(--wine-soft) 1px; }
+header a:hover { text-decoration: underline wavy var(--olive) 1px; }
 .name { font-size: 1.7rem; }
 nav { display: flex; gap: 1.5rem; }
 
 /* Home */
 .hello {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 19rem 1fr;
   gap: 3.5rem;
   align-items: center;
 }
@@ -65,9 +65,8 @@ nav { display: flex; gap: 1.5rem; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  background: var(--wine);
+  aspect-ratio: 304 / 283;
+  background: var(--green);
 }
 .writing { margin-top: 5rem; }
 .writing ul { list-style: none; padding: 0; }
@@ -79,5 +78,5 @@ article { max-width: 35rem; }
 @media (max-width: 42rem) {
   body { font-size: 1.2rem; }
   .hello { grid-template-columns: 1fr; gap: 2.25rem; }
-  .picture { aspect-ratio: 1; }
+  .picture { max-width: 15rem; }
 }
