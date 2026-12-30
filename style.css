@@ -1,0 +1,83 @@
+:root {
+  --paper: #f3eeee;
+  --ink: #43232a;
+  --wine: #722f3e;
+  --wine-soft: #c99ca6;
+  --display: Bellefair, Georgia, serif;
+  --text: "Crimson Pro", Georgia, serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  max-width: 60rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 6rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.3rem/1.55 var(--text);
+}
+
+p + p { margin-top: 1.15rem; }
+
+h1, h2, .name {
+  color: var(--wine);
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.6rem, 6vw, 3.6rem); margin-bottom: 1.75rem; }
+h2 { font-size: 1.9rem; margin: 2.5rem 0 1rem; }
+
+a {
+  color: var(--wine);
+  text-decoration: underline wavy var(--wine-soft) 1px;
+  text-underline-offset: 0.28em;
+}
+a:hover { text-decoration-color: var(--wine); }
+a:focus-visible { outline: 2px solid var(--wine); outline-offset: 4px; }
+::selection { background: var(--wine); color: var(--paper); }
+
+/* Top of every page */
+header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem 2rem;
+  margin-bottom: clamp(2.5rem, 8vw, 5rem);
+}
+header a { text-decoration: none; }
+header nav a { color: var(--ink); }
+header a:hover { text-decoration: underline wavy var(--wine-soft) 1px; }
+.name { font-size: 1.7rem; }
+nav { display: flex; gap: 1.5rem; }
+
+/* Home */
+.hello {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+.picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  background: var(--wine);
+}
+.writing { margin-top: 5rem; }
+.writing ul { list-style: none; padding: 0; }
+.writing li + li { margin-top: 0.7rem; }
+
+/* Now page and essays */
+article { max-width: 35rem; }
+
+@media (max-width: 42rem) {
+  body { font-size: 1.2rem; }
+  .hello { grid-template-columns: 1fr; gap: 2.25rem; }
+  .picture { aspect-ratio: 1; }
+}
